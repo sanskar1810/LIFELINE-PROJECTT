@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFELINE - Emergency Response Platform</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">+</div>
+        <div>
+          <h1>LIFELINE</h1>
+          <p>AI Emergency Response</p>
+        </div>
+      </div>
+
+      <div class="card status-card">
+        <h3>System Status</h3>
+        <div class="status-row">
+          <span>AI Detection</span>
+          <span id="aiStatus" class="badge green">Active</span>
+        </div>
+        <div class="status-row">
+          <span>GPS</span>
+          <span id="gpsStatus" class="badge yellow">Detecting</span>
+        </div>
+        <div class="status-row">
+          <span>Live Tracking</span>
+          <span id="trackingStatus" class="badge red">Stopped</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Emergency Actions</h3>
+        <button id="voiceSosBtn" class="btn btn-danger">🎤 Voice SOS</button>
+        <button id="panicBtn" class="btn btn-danger">🚨 One-Tap Help</button>
+        <button id="simulateImpactBtn" class="btn btn-warning">⚠ Simulate Accident</button>
+        <button id="toggleTrackingBtn" class="btn btn-dark">📍 Toggle Live Tracking</button>
+        <button id="cameraBtn" class="btn btn-outline">📷 Start Camera</button>
+      </div>
+
+      <div class="card">
+  <h3>Report Accident</h3>
+
+  <label class="field-label">Selected Location</label>
+  <input id="selectedLocation" type="text" placeholder="Tap on map to select location" readonly />
+
+  <label class="field-label">Accident Level</label>
+  <select id="severityLevel">
+    <option value="low">Low Level</option>
+    <option value="medium" selected>Medium Level</option>
+    <option value="high">High Level</option>
+  </select>
+
+  <label class="field-label">Description</label>
+  <textarea id="reportDesc" placeholder="Describe what happened..."></textarea>
+
+  <button id="enableLocationPickBtn" class="btn btn-outline">📍 Select Location From Map</button>
+  <button id="reportBtn" class="btn btn-primary">Report Accident</button>
+</div>
+
+      <div class="card">
+        <h3>AI Sensor Metrics</h3>
+        <div class="metric"><span>Acceleration</span><strong id="accVal">0</strong></div>
+        <div class="metric"><span>Gyroscope</span><strong id="gyroVal">0</strong></div>
+        <div class="metric"><span>Camera Risk</span><strong id="camVal">0</strong></div>
+        <div class="metric"><span>Speed Drop</span><strong id="speedVal">0</strong></div>
+        <div class="metric highlight"><span>Risk Score</span><strong id="riskScore">0</strong></div>
+      </div>
+
+      <div class="card wallet-card">
+        <h3>Volunteer Wallet</h3>
+        <div class="wallet-points" id="walletPoints">120 pts</div>
+        <p>Completed helps: <span id="helpCount">3</span></p>
+      </div>
+    </aside>
+    
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2>Emergency Live Map</h2>
+          <p>Victim • Volunteers • Hospitals • Smart Alerts</p>
+        </div>
+        <div class="top-actions">
+          <button id="safeBtn" class="btn btn-success">✅ I am Safe</button>
+          <button id="needHelpBtn" class="btn btn-danger">❗ Need Help</button>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <div class="hero-card emergency-banner">
+          <div>
+            <h3>Instant accident assistance</h3>
+            <p>AI + sensors + volunteer network + nearest hospitals</p>
+          </div>
+          <div id="emergencyState" class="big-state normal">NORMAL</div>
+        </div>
+
+        <div class="hero-card confirm-box">
+          <h3>Emergency Confirmation</h3>
+          <p id="confirmMsg">No active emergency confirmation.</p>
+          <div class="countdown" id="countdown">--</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="map-panel card large-card">
+          <div class="panel-head">
+            <h3>Real-Time Map</h3>
+            <span class="badge red">LIVE</span>
+          </div>
+          <div id="map"></div>
+        </div>
+<div class="card">
+  <h3>Emergency Nearby</h3>
+  <div id="nearbyEmergencyBox" class="list-box">
+    <div class="list-item">No nearby emergency right now.</div>
+  </div>
+</div>
+        <div class="right-panel">
+          <div class="card">
+            <h3>Nearby Volunteers</h3>
+            <div id="volunteerList" class="list-box"></div>
+          </div>
+
+          <div class="card">
+            <h3>Nearby Hospitals</h3>
+            <div id="hospitalList" class="list-box"></div>
+          </div>
+
+          <div class="card">
+            <h3>Live Alerts</h3>
+            <div id="alertsBox" class="alerts-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="camera-section card">
+        <div class="panel-head">
+          <h3>Camera / Scene Assist</h3>
+          <span class="badge yellow">SIMULATION</span>
+        </div>
+        <video id="cameraPreview" autoplay playsinline muted></video>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</html>
